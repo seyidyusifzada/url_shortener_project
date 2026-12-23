@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    environment:
+      API_KEYS: "${API_KEYS:?Set API_KEYS in .env, see .env.example}"
+      PORT: "${PORT:-8000}"
+      BASE_URL: "${BASE_URL:-http://localhost:8000}"
+      RATE_LIMIT_REQUESTS: "${RATE_LIMIT_REQUESTS:-60}"
+      RATE_LIMIT_WINDOW_SECONDS: "${RATE_LIMIT_WINDOW_SECONDS:-60}"
+      DB_TIMEOUT_SECONDS: "${DB_TIMEOUT_SECONDS:-5}"
+      LOG_LEVEL: "${LOG_LEVEL:-INFO}"
+    volumes:
+      - data:/data
+    restart: unless-stopped
+volumes:
+  data:
